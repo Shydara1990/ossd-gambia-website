@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>One Stop Shop for Sustainable Development</title>
+  <meta name="description" content="A curated hub for social protection financing and sustainable development insights in The Gambia.">
+  <style>
+    :root{
+      --brand:#0b5c7a;
+      --brand-contrast:#08455b;
+      --bg:#f5f7fa;
+      --card:#fff;
+      --muted:#555;
+      --radius:8px;
+      --gap:1.25rem;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      margin:0;background:var(--bg);color:#222;-webkit-font-smoothing:antialiased;
+    }
+    header{background:var(--brand);color:#fff;padding:1.5rem 2rem}
+    header h1{margin:0;font-size:1.6rem}
+    header p{margin:0.25rem 0 0;font-size:0.95rem;opacity:0.95}
+    nav{background:var(--brand-contrast);padding:0.5rem 2rem}
+    nav a{color:#eaf4f8;text-decoration:none;margin-right:1rem;font-size:0.95rem}
+    nav a:focus,nav a:hover{text-decoration:underline;outline-offset:2px}
+    main{padding:2rem;max-width:1100px;margin:0 auto}
+    .hero{background:var(--card);border-radius:var(--radius);padding:1.5rem;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+    .controls{display:flex;gap:var(--gap);align-items:center;margin-top:1rem;flex-wrap:wrap}
+    .search-wrap{flex:1;min-width:220px}
+    .search-input{
+      width:100%;padding:0.6rem 0.9rem;border-radius:8px;border:1px solid #d7e6ea;background:#fff;
+      font-size:0.95rem;
+    }
+    .filters{display:flex;gap:0.5rem;flex-wrap:wrap}
+    .filter-btn{
+      background:transparent;border:1px solid rgba(11,92,122,0.12);color:var(--brand);padding:0.35rem 0.6rem;border-radius:999px;
+      cursor:pointer;font-size:0.85rem;
+    }
+    .filter-btn[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1.25rem}
+    .card{background:var(--card);border-radius:var(--radius);padding:1.2rem;box-shadow:0 2px 6px rgba(0,0,0,0.05)}
+    .tag{display:inline-block;background:rgba(11,92,122,0.06);color:var(--brand);padding:0.15rem 0.5rem;border-radius:999px;font-size:0.75rem;margin-bottom:0.5rem}
+    .card h3{margin:0 0 0.5rem;font-size:1.05rem}
+    .card p{margin:0 0 0.75rem;color:#333}
+    .read-more{color:var(--brand);text-decoration:none;font-weight:600}
+    .read-more:focus{outline:3px solid rgba(11,92,122,0.15);outline-offset:2px}
+    .no-results{display:none;padding:1.5rem;text-align:center;color:var(--muted);background:var(--card);border-radius:var(--radius)}
+    .section-heading{margin:2rem 0 0.5rem;font-size:1.3rem;color:#222}
+    footer{text-align:center;padding:1.5rem;font-size:0.85rem;color:var(--muted)}
+    /* Focus styles */
+    :focus{outline:3px solid rgba(11,92,122,0.12);outline-offset:2px}
+    /* No-JS fallback: show all cards and hide filter controls if JS disabled */
+    .no-js .controls{display:none}
+    /* Visually hide helper text but keep accessible */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    mark{background:#ffe9a8;color:inherit;border-radius:2px}
+    @media (max-width:520px){
+      header h1{font-size:1.25rem}
+      .controls{flex-direction:column;align-items:stretch}
+    }
+  </style>
+</head>
+<body class="no-js">
+  <a class="sr-only" href="#main-content">Skip to main content</a>
+  <header>
+    <h1>One Stop Shop for Sustainable Development</h1>
+    <p>A curated hub for social protection financing and sustainable development insights in The Gambia.</p>
+  </header>
+  <nav aria-label="Main navigation">
+    <a href="#main-content">Home</a>
+    <a href="#social-protection">Social Protection Financing</a>
+    <a href="#programmes">Programmes &amp; Projects</a>
+    <a href="#resources">Resources</a>
+    <a href="#news">News &amp; Updates</a>
+    <a href="#about">About</a>
+  </nav>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <h2 id="hero-title">Latest on Social Protection Financing in The Gambia</h2>
+      <p>Track key developments in cash transfer programmes, resilience projects, and inclusive enterprise financing.</p>
+      <div class="controls" id="controls">
+        <div class="search-wrap">
+          <label for="search" class="sr-only">Search articles</label>
+          <input id="search" class="search-input" type="search" placeholder="Search articles, districts, programmes, keywords" aria-label="Search articles">
+        </div>
+        <div>
+          <div class="sr-only" id="filter-label">Filter by tag</div>
+          <div class="filters" role="toolbar" aria-labelledby="filter-label" id="filters">
+            <!-- Buttons populated by JS for accessibility and dynamic tag list -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 id="news" class="section-heading">News &amp; Updates</h2>
+    <section class="grid" aria-live="polite" aria-label="Latest articles" id="news-grid">
+      <!-- Example article cards with data attributes used for filtering -->
+      <article class="card" data-tags="Nafa RISE" data-title="Expansion of Nafa cash transfers to urban settlements" aria-labelledby="a1-title">
+        <span class="tag">Nafa / RISE</span>
+        <h3 id="a1-title">Expansion of Nafa cash transfers to urban settlements</h3>
+        <p>The Nafa Programme under the Gambia Resilience, Inclusion, Skills and Equity project has expanded to cover additional districts in the Kombos, Kanifing Municipality and Banjul.</p>
+        <a class="read-more" href="#" aria-label="Read full article: Expansion of Nafa cash transfers">Read full article</a>
+      </article>
+      <article class="card" data-tags="Social Protection" data-title="RISE–NAFA: Empowering families beyond cash support" aria-labelledby="a2-title">
+        <span class="tag">Social Protection</span>
+        <h3 id="a2-title">RISE–NAFA: Empowering families beyond cash support</h3>
+        <p>Cash transfers in CRR South are complemented by intensive Social and Behavioural Change Communication, improving nutrition and strengthening household resilience.</p>
+        <a class="read-more" href="#" aria-label="Read full article: RISE–NAFA Empowering families">Read full article</a>
+      </article>
+      <article class="card" data-tags="Financing" data-title="Scaling support to 15,000 more extreme-poor households" aria-labelledby="a3-title">
+        <span class="tag">Financing</span>
+        <h3 id="a3-title">Scaling support to 15,000 more extreme-poor households</h3>
+        <p>The World Bank–Government of The Gambia Nafa Project is expanding to reach an additional 15,000 households across sixteen districts.</p>
+        <a class="read-more" href="#" aria-label="Read full article: Scaling support to 15,000 households">Read full article</a>
+      </article>
+      <!-- Add more cards as needed; keep data-tags and data-title attributes for filtering -->
+    </section>
+    <p class="no-results" id="no-results" role="status">No articles match your search. Try a different keyword or clear the filters.</p>
+
+    <section id="social-protection" class="card" style="margin-top:1.5rem;">
+      <h3>Social Protection Financing Overview</h3>
+      <p>This section provides an overview of how social protection is financed in The Gambia&mdash;covering government budget allocations, World Bank and partner support, and institutional roles.</p>
+    </section>
+
+    <section id="programmes" class="card" style="margin-top:1.5rem;">
+      <h3>Programmes &amp; Projects</h3>
+      <p>An overview of active programmes&mdash;including the Nafa Programme and the Resilience, Inclusion, Skills and Equity (RISE) project&mdash;along with their coverage areas and implementation partners.</p>
+    </section>
+
+    <section id="resources" class="card" style="margin-top:1.5rem;">
+      <h3>Resources</h3>
+      <p>Reports, policy briefs, and data on social protection financing in The Gambia will be listed here.</p>
+    </section>
+
+    <section id="about" class="card" style="margin-top:1.5rem;">
+      <h3>About</h3>
+      <p>The One Stop Shop for Sustainable Development is a curated hub tracking social protection financing and sustainable development efforts in The Gambia.</p>
+    </section>
+  </main>
+  <footer>
+    &copy; <span id="year">2026</span> One Stop Shop for Sustainable Development &middot; The Gambia
+  </footer>
+  <script>
+    (function(){
+      // Progressive enhancement: remove no-js class if present
+      document.documentElement.classList.remove('no-js');
+      document.body.classList.remove('no-js');
+      // Basic elements
+      const searchInput = document.getElementById('search');
+      const filtersEl = document.getElementById('filters');
+      const cards = Array.from(document.querySelectorAll('#news-grid .card'));
+      const noResultsEl = document.getElementById('no-results');
+      const yearEl = document.getElementById('year');
+      yearEl.textContent = new Date().getFullYear();
+      // Build unique tag list from data-tags attributes
+      const tagSet = new Set();
+      cards.forEach(c => {
+        const tags = (c.dataset.tags || '').split(/\s+/).filter(Boolean);
+        tags.forEach(t => tagSet.add(t));
+      });
+      const tags = Array.from(tagSet).sort();
+      // Create filter buttons
+      tags.forEach(tag => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-btn';
+        btn.textContent = tag;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.dataset.tag = tag;
+        btn.addEventListener('click', () => {
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!pressed));
+          applyFilters();
+        });
+        filtersEl.appendChild(btn);
+      });
+      // Debounce helper
+      function debounce(fn, wait){
+        let t;
+        return function(...args){
+          clearTimeout(t);
+          t = setTimeout(() => fn.apply(this, args), wait);
+        };
+      }
+      // Highlight helper (simple) - escapes HTML from the source title, then wraps matches in <mark>
+      function escapeHtml(s){
+        return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+      function highlight(text, query){
+        const safe = escapeHtml(text);
+        if(!query) return safe;
+        const re = new RegExp('('+escapeRegExp(query)+')','ig');
+        return safe.replace(re, '<mark>$1</mark>');
+      }
+      function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+      // Main filter function
+      function applyFilters(){
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const activeTags = Array.from(filtersEl.querySelectorAll('.filter-btn[aria-pressed="true"]')).map(b => b.dataset.tag);
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const title = (card.dataset.title || '').toLowerCase();
+          const tags = (card.dataset.tags || '').split(/\s+/).filter(Boolean).map(t => t.toLowerCase());
+          const matchesQuery = !q || title.includes(q) || card.textContent.toLowerCase().includes(q);
+          const matchesTags = activeTags.length === 0 || activeTags.every(t => tags.includes(t.toLowerCase()));
+          const show = matchesQuery && matchesTags;
+          card.style.display = show ? '' : 'none';
+          if(show) visibleCount++;
+          // Highlight title text safely (re-escape from the original data-title, not the live DOM)
+          const h3 = card.querySelector('h3');
+          if(h3){
+            h3.innerHTML = highlight(card.dataset.title || h3.textContent, q);
+          }
+        });
+        noResultsEl.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+      // Wire search with debounce
+      const debouncedApply = debounce(applyFilters, 180);
+      searchInput.addEventListener('input', debouncedApply);
+      // Keyboard: allow clearing all filters with Escape when focused in search
+      searchInput.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape'){
+          searchInput.value = '';
+          // reset filters
+          filtersEl.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed','false'));
+          applyFilters();
+        }
+      });
+      // Expose a simple API for future integration
+      window.ossd = {
+        applyFilters,
+        getActiveTags: () => Array.from(filtersEl.querySelectorAll('.filter-btn[aria-pressed="true"]')).map(b => b.dataset.tag)
+      };
+      // Initial run
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
